@@ -1789,14 +1789,30 @@ This =:= replaces EasyPG's Dired prefix; its commands remain on M-x.
 
 *** dired-filter
 
-Use =/ t= to keep files with a tag.  Repeat to require another tag;
-=/ != negates the most recent filter and =/ |= combines the two most recent
-filters with OR.  =/ p= removes the most recent filter.
 #+begin_src emacs-lisp
 (use-package dired-filter)
+#+end_src
 
+**** dired-filter-filetags
+
+Use =/ := to keep files with a tag. Repeat to require another tag; =/ != negates
+the most recent filter and =/ |= combines the two most recent filters with OR. =/
+p= removes the most recent filter.
+
+#+begin_src emacs-lisp
 (use-package dired-filter-filetags
-  :after (dired-filter dired-filetags))
+  :no-require t
+  :after (dired-filter dired-filetags)
+  :bind (:map dired-filter-map
+              (":" . dired-filter-by-filetags))
+  :config
+  (dired-filter-define filetags
+      "Keep files carrying QUALIFIER as a filetags tag."
+    (:description "filetags"
+                  :reader (completing-read "File tag: "
+                                           (mapcar #'car (dired-filetags--buffer-tags))
+                                           nil nil))
+    (member qualifier (dired-filetags-tags file-name))))
 #+end_src
 
 *** dired-follow
