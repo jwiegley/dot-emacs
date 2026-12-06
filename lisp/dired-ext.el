@@ -49,7 +49,9 @@
     ("e" "~/.config/emacs")
     ("f" (bookmark "Focus"))
     ("n" "~/src/nix")
-    ("o" "~/Documents/Obsidian"))
+    ("x" "~/Documents")
+    ("o" "~/Documents/Obsidian")
+    ("s" "~/Documents/Screenshots"))
   "Key suffixes and item lists for `dired-ext-open-group'.
 Keys are literal strings, not `kbd' notation: \"d \" means d then space.
 A key must not be a prefix of another key.
