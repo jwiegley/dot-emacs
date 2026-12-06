@@ -1805,7 +1805,7 @@ p= removes the most recent filter.
   :after (dired-filter dired-filetags)
   :bind (:map dired-filter-map
               (":" . dired-filter-by-filetags))
-  :config
+  :init
   (dired-filter-define filetags
       "Keep files carrying QUALIFIER as a filetags tag."
     (:description "filetags"
