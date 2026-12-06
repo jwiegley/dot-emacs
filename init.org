@@ -6608,45 +6608,38 @@ A collection of paredit-like functions for editing in =html-mode=.
   (advice-add 'tramp-get-remote-path :filter-return
               'my-tramp-drop-unsafe-remote-path)
 
-  (defun my-vulcan-file-handler (op &rest args)
-    (let ((actual (replace-regexp-in-string
-                   "^/vulcan:" "/ssh:vulcan|sudo:root@vulcan:" (car args))))
-      (apply op (cons actual (cdr args)))))
-
-  (add-to-list 'file-name-handler-alist
-               '("\\`/vulcan:" . my-vulcan-file-handler))
-
-  (defun my-andoria-file-handler (op &rest args)
-    (let ((actual (replace-regexp-in-string
-                   "^/pos:" "/ssh:andoria-08:" (car args))))
-      (apply op (cons actual (cdr args)))))
-
-  (add-to-list 'file-name-handler-alist
-               '("\\`/pos:" . my-andoria-file-handler))
-
-  (defun my-git-ai-file-handler (op &rest args)
-    (let ((actual (replace-regexp-in-string
-                   "^/git-ai:" "/ssh:git-ai:" (car args))))
-      (apply op (cons actual (cdr args)))))
-
-  (add-to-list 'file-name-handler-alist
-               '("\\`/git-ai:" . my-git-ai-file-handler))
-
-  (defun my-vps-file-handler (op &rest args)
-    (let ((actual (replace-regexp-in-string
-                   "^/vps:" "/ssh:vps:" (car args))))
-      (apply op (cons actual (cdr args)))))
-
-  (add-to-list 'file-name-handler-alist
-               '("\\`/vps:" . my-vps-file-handler))
-
-  (defun my-hera-file-handler (op &rest args)
-    (let ((actual (replace-regexp-in-string
-                   "^/hera:" "/ssh:hera:" (car args))))
-      (apply op (cons actual (cdr args)))))
-
-  (add-to-list 'file-name-handler-alist
-               '("\\`/hera:" . my-hera-file-handler))
+  (dolist (entry '(
+                   ("pos" . "ssh:andoria-08")
+                   ("oci1" . "ssh:oci1")
+                   ("oci2" . "ssh:oci2")
+                   ("oci3" . "ssh:oci3")
+                   ("oci4" . "ssh:oci4")
+                   ("oci5" . "ssh:oci5")
+                   ("oci6" . "ssh:oci6")
+                   ("oci7" . "ssh:oci7")
+                   ("oci8" . "ssh:oci8")
+                   ("vps" . "ssh:vps")
+                   ("hera" . "ssh:hera")
+                   ("clio" . "ssh:clio")
+                   ("titan" . "ssh:titan")
+                   ("nyx" . "ssh:nyx")
+                   ("athena" . "ssh:athena")
+                   ("pallas" . "ssh:pallas")
+                   ("vulcan" . "ssh:vulcan|sudo:root@vulcan")
+                   ))
+    (pcase entry
+      (`(,host . ,command)
+       (eval
+        `(defun ,(intern (concat "my-" host "-file-handler"))
+             (op &rest args)
+           (let ((actual (replace-regexp-in-string
+                          (concat "^/" ,host ":")
+                          (concat "/" ,command ":") (car args))))
+             (apply op (cons actual (cdr args))))))
+       (eval
+        `(add-to-list 'file-name-handler-alist
+                      '(,(concat "\\`/" host ":") .
+                        ,(intern-soft (concat "my-" host "-file-handler"))))))))
 
   ;; `tramp-persistency-file-name' is set in lisp/user-paths.el: tramp reads
   ;; that file while it loads, which is before this form runs.
