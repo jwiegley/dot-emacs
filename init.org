@@ -11096,6 +11096,7 @@ This is returned as a string."
   :hook
   (org-mode . abbrev-mode)
   (org-mode . turn-on-auto-fill)
+  (org-mode . org-toggle-custom-properties-visibility)
   ;; (org-mode . turn-on-flyspell)
   (org-mode . (lambda () (modify-syntax-entry ?’ "w")))
   (org-mode . (lambda () (set-input-method "Agda")))
@@ -11130,6 +11131,8 @@ This is returned as a string."
   (org-clone-delete-id nil)
   (org-columns-default-format "%TODO %64ITEM(Task) %NEXT_REVIEW")
   (org-confirm-babel-evaluate nil)
+  (org-custom-properties '("ID" "CREATED" "MODIFIED" "HASH_sha512_256" "LOCATION"
+                           "LAST_REVIEW" "NEXT_REVIEW" "REVIEWS"))
   (org-cycle-global-at-bob t)
   (org-cycle-inline-images-display t)
   (org-deadline-warning-days 14)
