@@ -11561,6 +11561,7 @@ This is returned as a string."
      ("Computer"  face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
      ("Automate"  face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
      ("AI"        face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
+     ("agent-cat" face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
      ("Nix"       face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
      ("NixOS"     face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
      ("Backups"   face (:background ,palette-indigo-darker  :foreground "#eeeeee"))
@@ -11568,6 +11569,7 @@ This is returned as a string."
      ("category"  face (:background ,palette-purple-darker  :foreground "#eeeeee"))
      ("gptel"     face (:background ,palette-purple-darker  :foreground "#eeeeee"))
      ("Emacs"     face (:background ,palette-purple-darker  :foreground "#eeeeee"))
+     ("Games"     face (:background ,palette-purple-darker  :foreground "#eeeeee"))
      ("Ledger"    face (:background ,palette-purple-darker  :foreground "#eeeeee"))
      ("org-mode"  face (:background ,palette-purple-darker  :foreground "#eeeeee"))
      ;; Work categories
