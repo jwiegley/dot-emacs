@@ -8890,6 +8890,15 @@ enables [[https://github.com/joaotavora/eglot][eglot]] to use it.
   :mode "\\.dot\\'")
 #+end_src
 
+*** haskell
+
+#+begin_src emacs-lisp
+(use-package haskell
+  :commands haskell-mode-after-save-handler
+  :bind (:map haskell-mode-map
+              ("C-c C-z" . haskell-interactive-switch)))
+#+end_src
+
 *** haskell-mode
 
 #+begin_src emacs-lisp
